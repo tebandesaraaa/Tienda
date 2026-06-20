@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Cositería Gift Shop | Tienda de Regalos Pasto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loader" class="loader-container">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="scroll-progress" id="scroll-progress"></div>
+    
+    <div id="toast-container"></div>
+
+    <header class="navbar glass">
+        <a href="#" class="logo">
+            <i class="fa-solid fa-gift"></i> La Cositería
+        </a>
+        
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Buscar peluches, detalles...">
+            <button aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <nav class="nav-links">
+            <button id="theme-toggle" title="Cambiar Modo Oscuro/Claro"><i class="fa-solid fa-moon"></i></button>
+            <a href="#productos">Catálogo</a>
+            <a href="#creaciones">Últimos Peluches</a>
+            <a href="#instagram">Nuestro IG</a>
+            <a href="https://www.instagram.com/la_cositeria_enmipastico" target="_blank" class="icon-btn" title="Instagram Real"><i class="fa-brands fa-instagram"></i></a>
+            <button class="icon-btn cart-toggle" id="cart-icon-container" title="Ver Carrito">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <span id="cart-count" class="badge">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <div class="cart-overlay" id="cart-overlay"></div>
+    
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Tus Cositas 💖</h2>
+            <button class="close-cart" id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-totals">
+                <p>Subtotal: <span id="cart-subtotal">$0</span></p>
+                <p>Domicilio en Pasto: <span style="color: var(--success); font-weight: bold;">A convenir</span></p>
+                <h3>Total: <span id="cart-total">$0</span></h3>
+            </div>
+            <div class="rainbow btn-rainbow-container">
+                <button class="btn-primary w-100" id="checkout-btn">Confirmar Pedido por WhatsApp <i class="fa-brands fa-whatsapp"></i></button>
+            </div>
+        </div>
+    </aside>
+
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-content glass">
+            <button class="close-modal" id="close-checkout"><i class="fa-solid fa-xmark"></i></button>
+            <h2>¡Casi listo! 🎁</h2>
+            <p style="text-align:center; margin-bottom: 20px; font-size: 0.9rem; color: var(--text-muted);">Tu pedido se enviará formateado a nuestro WhatsApp para coordinar el pago (Nequi/Daviplata) y la entrega en Pasto.</p>
+            
+            <form id="checkout-form">
+                <label for="customer-name" style="display:none;">Nombre</label>
+                <input type="text" id="customer-name" placeholder="¿A nombre de quién va el regalo?" required>
+                
+                <label for="customer-address" style="display:none;">Dirección</label>
+                <input type="text" id="customer-address" placeholder="Dirección de entrega (Ej: Centro, Calle 17...)" required>
+                
+                <label for="customer-phone" style="display:none;">Teléfono</label>
+                <input type="tel" id="customer-phone" placeholder="Teléfono celular de contacto" required>
+                
+                <label for="customer-notes" style="display:none;">Notas</label>
+                <textarea id="customer-notes" placeholder="¿Quieres añadir una nota de regalo o instrucciones de entrega? (Opcional)" rows="3"></textarea>
+                
+                <button type="submit" class="btn-primary w-100" style="margin-top: 10px;">
+                    Enviar Pedido a WhatsApp (<span id="checkout-final-total">$0</span>)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="gallery-modal">
+        <div class="modal-content glass gallery-modal-content">
+            <button class="close-modal" id="close-gallery"><i class="fa-solid fa-xmark"></i></button>
+            <h2 id="gallery-title" style="margin-bottom: 15px;">Nombre del Peluche</h2>
+            
+            <div class="gallery-main-container">
+                <img id="gallery-main-img" src="" alt="Imagen principal del peluche">
+            </div>
+            
+            <div class="gallery-thumbnails" id="gallery-thumbnails">
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content fade-in-up">
+            <h1>El detalle perfecto existe</h1>
+            <p>Peluches originales, marcas increíbles y regalitos mágicos directos a tu puerta en San Juan de Pasto.</p>
+            <div class="rainbow btn-rainbow-container d-inline-block">
+                <a href="#productos" class="btn-primary">Explorar Catálogo <i class="fa-solid fa-heart"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="productos-section" id="productos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nuestras Vitrinas ✨</h2>
+                <div class="filters">
+                    <select id="category-filter" aria-label="Filtrar por Categoría">
+                        <option value="all">Todo el Catálogo</option>
+                        <option value="peluches">Peluches 🧸</option>
+                        <option value="detalles">Detalles y Accesorios 🎁</option>
+                    </select>
+                </div>
+            </div>
+            <div class="product-grid" id="product-grid"></div>
+        </div>
+    </section>
+
+    <section class="creations-section" id="creaciones">
+        <div class="container text-center">
+            <h2>Nuestros Últimos Peluches 🧸✨</h2>
+            <p style="margin-top: 10px; color: var(--text-muted); max-width: 600px; margin-left: auto; margin-right: auto;">
+                ¡Recién llegados a la vitrina! Los peluches más suaves, tiernos y adorables listos para sorprender a esa persona especial en Pasto.
+            </p>
+            
+            <div class="creations-grid">
+                <div class="creation-card"><img src="imagenes/dino.png" alt="Peluche 1"></div>
+                <div class="creation-card"><img src="imagenes/cerdo.jpg" alt="Peluche 2"></div>
+                <div class="creation-card"><img src="imagenes/stich.png" alt="Peluche 3"></div>
+                <div class="creation-card"><img src="imagenes/abeja.png" alt="Peluche 4"></div>
+                <div class="creation-card"><img src="imagenes/oveja.png" alt="Peluche 5"></div>
+                <div class="creation-card"><img src="imagenes/oso.png" alt="Peluche 6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN INTERACTIVA: PREGUNTA POR TU PELUCHE FAVORITO -->
+    <section class="container question-box-section">
+        <div class="question-card-box glass">
+            <div class="question-content">
+                <div class="question-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <div>
+                    <h2>¿Buscas un peluche en especial? 🧸💖</h2>
+                    <p>¡Pregunta por tu favorito! Si viste uno lindo en nuestro Instagram o tienes una idea en mente, escríbenos directamente para ayudarte a conseguirlo.</p>
+                </div>
+            </div>
+            <div class="question-actions">
+                <a href="https://wa.me/573155096129?text=%C2%A1Hola%20La%20Cositer%C3%ADa%21%20Vi%20un%20peluche%20hermoso%20y%20me%20encantar%C3%ADa%20preguntar%20si%20lo%20tienen%20disponible%20o%20me%20lo%20pueden%20conseguir." target="_blank" class="btn-box btn-box-wp">
+                    <i class="fa-brands fa-whatsapp"></i> Preguntar por WhatsApp
+                </a>
+                <a href="https://www.instagram.com/la_cositeria_enmipastico" target="_blank" class="btn-box btn-box-ig">
+                    <i class="fa-brands fa-instagram"></i> Ver en Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="instagram-section" id="instagram">
+        <div class="container text-center">
+            <h2>Síguenos en Instagram 📸</h2>
+            <p style="margin-bottom: 30px;">Mira lo nuevo que llega cada semana en: <a href="https://www.instagram.com/la_cositeria_enmipastico" target="_blank" style="color: var(--primary); font-weight: 700;">@la_cositeria_enmipastico</a></p>
+            
+            <div class="instagram-grid">
+                <a href="https://www.instagram.com/la_cositeria_enmipastico" target="_blank" class="insta-item">
+                    <img src="imagenes/1.png" alt="Vitrina 1">
+                    <div class="overlay"><i class="fa-brands fa-instagram"></i></div>
+                </a>
+                <a href="https://www.instagram.com/la_cositeria_enmipastico" target="_blank" class="insta-item">
+                    <img src="imagenes/2.png" alt="Vitrina 2">
+                    <div class="overlay"><i class="fa-brands fa-instagram"></i></div>
+                </a>
+                <a href="https://www.instagram.com/la_cositeria_enmipastico" target="_blank" class="insta-item">
+                    <img src="imagenes/3.png" alt="Vitrina 3">
+                    <div class="overlay"><i class="fa-brands fa-instagram"></i></div>
+                </a>
+                <a href="https://www.instagram.com/la_cositeria_enmipastico" target="_blank" class="insta-item">
+                    <img src="imagenes/4.png" alt="Vitrina 4">
+                    <div class="overlay"><i class="fa-brands fa-instagram"></i></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3><i class="fa-solid fa-gift"></i> La Cositería</h3>
+                <p>La tienda de regalos más top en Pasto. Llenando de amor, ternura y magia cada uno de tus detalles especiales.</p>
+                <div class="social-icons" style="margin-top: 15px;">
+                    <a href="https://www.instagram.com/la_cositeria_enmipastico" target="_blank" style="color: var(--primary); font-size: 2rem;"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Contacto Local 📍</h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> Calle 17 No. 26 - 52, Centro</li>
+                    <li><i class="fa-solid fa-city"></i> San Juan de Pasto, Nariño</li>
+                    <li><i class="fa-solid fa-phone"></i> 315 5096129 - 319 7724795</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> Pedidos Online 24/7</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Medios de Pago Soportados</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 15px; color: #fda4af;">Paga de forma segura mediante transferencia directa al confirmar tu pedido por WhatsApp:</p>
+                <div class="payment-badges">
+                    <span class="badge-pay">Nequi</span>
+                    <span class="badge-pay">Daviplata</span>
+                    <span class="badge-pay">Efectivo</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 La Cositería Gift Shop. Todos los derechos reservados. Hecho con ❤️ en Pasto.</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Volver arriba"><i class="fa-solid fa-chevron-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>
